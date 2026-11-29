@@ -510,12 +510,15 @@ let direccionSeleccionada = null;
 let recorridoIniciado = false;
 let indiceHitoActual = -1;
 
-// Estado inicial: historias ocultas y todos los audios bloqueados.
+// ESTADO INICIAL
 historias.hidden = true;
 bienvenidaAudio.hidden = true;
+
 bloquesOriginales.forEach((bloque) => {
   bloque.classList.add("bloqueado");
+
   const audio = bloque.querySelector(".audio-hito");
+
   if (audio) {
     audio.pause();
     audio.currentTime = 0;
@@ -523,10 +526,13 @@ bloquesOriginales.forEach((bloque) => {
   }
 });
 
-// ORDENA LOS HITOS SIN SEPARAR LA FOTOGRAFÍA DE SU AUDIO.
+// ORDENA LOS HITOS SIN SEPARAR LA FOTOGRAFÍA DE SU AUDIO
 function organizarHitos(direccion) {
   const indices = tarjetasOriginales.map((_, indice) => indice);
-  if (direccion === "av-la-paz") indices.reverse();
+
+  if (direccion === "av-la-paz") {
+    indices.reverse();
+  }
 
   const fragmento = document.createDocumentFragment();
 
@@ -536,33 +542,41 @@ function organizarHitos(direccion) {
     const titulo = tarjeta.querySelector("h3");
 
     if (!titulo.dataset.tituloOriginal) {
-      titulo.dataset.tituloOriginal = titulo.textContent.replace(/^\d+\.\s*/, "");
+      titulo.dataset.tituloOriginal =
+        titulo.textContent.replace(/^\d+\.\s*/, "");
     }
-    titulo.textContent = `${posicion + 1}. ${titulo.dataset.tituloOriginal}`;
 
-    // La tarjeta y su audio se trasladan juntos.
+    titulo.textContent =
+      `${posicion + 1}. ${titulo.dataset.tituloOriginal}`;
+
     fragmento.appendChild(tarjeta);
     fragmento.appendChild(bloqueAudio);
   });
 
   historias.insertBefore(fragmento, mensajeFinal);
-  bloquesOrdenados = indices.map((indice) => bloquesOriginales[indice]);
-  audiosOrdenados = bloquesOrdenados.map((bloque) => bloque.querySelector(".audio-hito"));
+
+  bloquesOrdenados = indices.map(
+    (indice) => bloquesOriginales[indice]
+  );
+
+  audiosOrdenados = bloquesOrdenados.map(
+    (bloque) => bloque.querySelector(".audio-hito")
+  );
+
   indiceHitoActual = -1;
 }
 
 // SELECCIÓN DESDE EL MENÚ
 function seleccionarOrigen(direccion) {
-  // Se puede cambiar el punto de partida hasta que comience a sonar la bienvenida.
   if (recorridoIniciado) return;
 
   direccionSeleccionada = direccion;
   organizarHitos(direccion);
+
   historias.hidden = true;
   mensajeFinal.hidden = true;
   bienvenidaAudio.hidden = false;
 
-  // Reinicia la bienvenida si el usuario cambia de punto de partida.
   audioBienvenida.pause();
   audioBienvenida.currentTime = 0;
 
@@ -588,73 +602,95 @@ document.getElementById("menuAvLaPaz").addEventListener("click", () => {
   document.getElementById("inicio").scrollIntoView({ behavior: "smooth" });
 });
 
-// DESBLOQUEA SOLO EL HITO QUE CORRESPONDE.
+// DESBLOQUEA SOLO EL HITO QUE CORRESPONDE
 function desbloquearHito(indice) {
   const bloque = bloquesOrdenados[indice];
+
   if (!bloque) return;
 
   bloque.classList.remove("bloqueado");
+
   const estado = bloque.querySelector(".estado-audio");
   const audio = bloque.querySelector(".audio-hito");
 
-  if (estado) estado.textContent = "🎧 Escucha la historia";
-  if (audio) audio.controls = true;
+  if (estado) {
+    estado.textContent = "🎧 Escucha la historia";
+  }
+
+  if (audio) {
+    audio.controls = true;
+  }
 
   indiceHitoActual = indice;
-  bloque.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  bloque.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }
 
-// AL COMENZAR LA BIENVENIDA, EL PUNTO DE PARTIDA QUEDA FIJADO.
+// AL COMENZAR LA BIENVENIDA, EL PUNTO DE PARTIDA QUEDA FIJADO
 audioBienvenida.addEventListener("play", () => {
   if (!direccionSeleccionada) {
     audioBienvenida.pause();
-    mensajeBienvenida.textContent = "Primero selecciona Desde Metro Cementerios o Desde Av. La Paz en el menú ☰.";
+
+    mensajeBienvenida.textContent =
+      "Primero selecciona Desde Metro Cementerios o Desde Av. La Paz en el menú ☰.";
+
     return;
   }
+
   recorridoIniciado = true;
 });
 
-// AL TERMINAR LA BIENVENIDA, APARECEN LAS HISTORIAS Y SE ABRE EL PRIMER AUDIO.
+// AL TERMINAR LA BIENVENIDA, APARECEN LAS HISTORIAS
 audioBienvenida.addEventListener("ended", () => {
   if (!direccionSeleccionada || bloquesOrdenados.length === 0) return;
+
   historias.hidden = false;
-  mensajeBienvenida.textContent = "¡Bienvenida escuchada! Ya puedes comenzar el recorrido.";
+
+  mensajeBienvenida.textContent =
+    "¡Bienvenida escuchada! Ya puedes comenzar el recorrido.";
+
   desbloquearHito(0);
 });
 
-// AL TERMINAR UN HITO, SE DESBLOQUEA EL SIGUIENTE EN EL ORDEN ELEGIDO.
-audiosOrdenados = [];
+// AL TERMINAR UN HITO, SE DESBLOQUEA EL SIGUIENTE
 bloquesOriginales.forEach((bloque) => {
   const audio = bloque.querySelector(".audio-hito");
+
   if (!audio) return;
 
   audio.addEventListener("play", () => {
     const indice = audiosOrdenados.indexOf(audio);
-    // Evita reproducir audios que todavía no están desbloqueados.
-    if (indice === -1 || indice > indiceHitoActual) audio.pause();
+
+    if (indice === -1 || indice > indiceHitoActual) {
+      audio.pause();
+    }
   });
 
   audio.addEventListener("ended", () => {
     const indice = audiosOrdenados.indexOf(audio);
+
     if (indice === -1 || indice !== indiceHitoActual) return;
 
     const siguiente = indice + 1;
+
     if (siguiente < audiosOrdenados.length) {
       desbloquearHito(siguiente);
     } else {
       mensajeFinal.hidden = false;
-      mensajeFinal.textContent = "❤️ ¡Felicitaciones! Has completado el recorrido Mujeres de Memoria.";
-      mensajeFinal.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      mensajeFinal.textContent =
+        "❤️ ¡Felicitaciones! Has completado el recorrido Mujeres de Memoria.";
+
+      mensajeFinal.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
     }
   });
 });
-
-// Actualiza la lista de reproducción cuando se elige una dirección.
-const organizarHitosOriginal = organizarHitos;
-organizarHitos = function(direccion) {
-  organizarHitosOriginal(direccion);
-  audiosOrdenados = bloquesOrdenados.map((bloque) => bloque.querySelector(".audio-hito"));
-};
 </script>
 
 </body>
