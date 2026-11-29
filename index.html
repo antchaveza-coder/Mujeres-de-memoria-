@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -36,7 +37,6 @@ header h2 {
   margin: 0;
 }
 
-/* OPCIONES DE INICIO */
 .opciones-recorrido {
   background: #593d48;
   display: flex;
@@ -133,6 +133,25 @@ h2 {
   margin-top: 0;
 }
 
+.indicaciones {
+  background: #fff;
+  border-left: 5px solid #765563;
+  padding: 18px 20px;
+  margin: 10px 0 15px;
+  border-radius: 10px;
+}
+
+.indicaciones h4 {
+  color: #704b5a;
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.indicaciones p {
+  line-height: 1.6;
+  margin: 0;
+}
+
 .audio-relato {
   background: white;
   padding: 15px 20px;
@@ -197,13 +216,11 @@ footer {
 
 <body>
 
-<!-- TÍTULO -->
 <header>
   <h1>Mujeres de Memoria</h1>
   <h2>Voces del Cementerio General</h2>
 </header>
 
-<!-- BOTONES DE SELECCIÓN -->
 <div class="opciones-recorrido">
   <button type="button" id="menuMetro">
     Desde Metro Cementerios
@@ -214,7 +231,6 @@ footer {
   </button>
 </div>
 
-<!-- BIENVENIDA -->
 <section id="inicio">
   <h2>Bienvenidos</h2>
 
@@ -224,7 +240,6 @@ footer {
     de mujeres que forman parte de nuestra historia.
   </p>
 
-  <!-- ÚNICO AUDIO DE BIENVENIDA -->
   <div class="bienvenida-audio" id="bienvenidaAudio" hidden>
     <h3>🎧 Bienvenida y recomendaciones</h3>
 
@@ -245,7 +260,6 @@ footer {
   </div>
 </section>
 
-<!-- MAPA -->
 <section id="recorrido">
   <h2>Mapa del recorrido</h2>
   <p>Explora el mapa del Cementerio General.</p>
@@ -257,12 +271,11 @@ footer {
   </div>
 </section>
 
-<!-- HITOS -->
 <section id="historias" hidden>
   <h2>Historias del recorrido</h2>
-  <p>Escucha cada historia para desbloquear el siguiente punto.</p>
+  <p>Lee las indicaciones para llegar a cada lugar y escucha su historia.</p>
 
-  <!-- HITO 1 -->
+  <!-- HITO 1: CARMELA -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.04.jpeg"
          alt="Carmela Carvajal de Prat">
@@ -279,7 +292,7 @@ footer {
     </audio>
   </div>
 
-  <!-- HITO 2 -->
+  <!-- HITO 2: REBECA -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.04%20(1).jpeg"
          alt="Rebeca Matte">
@@ -296,7 +309,7 @@ footer {
     </audio>
   </div>
 
-  <!-- HITO 3 -->
+  <!-- HITO 3: MARCELA -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.04%20(2).jpeg"
          alt="Marcela Paz">
@@ -313,7 +326,7 @@ footer {
     </audio>
   </div>
 
-  <!-- HITO 4 -->
+  <!-- HITO 4: IRENE -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.04%20(3).jpeg"
          alt="Irene Morales">
@@ -330,7 +343,7 @@ footer {
     </audio>
   </div>
 
-  <!-- HITO 5 -->
+  <!-- HITO 5: ELOÍSA -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.05.jpeg"
          alt="Eloísa Díaz">
@@ -347,7 +360,7 @@ footer {
     </audio>
   </div>
 
-  <!-- HITO 6 -->
+  <!-- HITO 6: VETERANOS -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.05%20(1).jpeg"
          alt="Veteranos de la Guerra del 79">
@@ -364,7 +377,7 @@ footer {
     </audio>
   </div>
 
-  <!-- HITO 7 -->
+  <!-- HITO 7: ISIDORA -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.05%20(2).jpeg"
          alt="Isidora Zegers">
@@ -381,7 +394,7 @@ footer {
     </audio>
   </div>
 
-  <!-- HITO 8 -->
+  <!-- HITO 8: PAULA -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.05%20(3).jpeg"
          alt="Paula Jaraquemada">
@@ -398,7 +411,7 @@ footer {
     </audio>
   </div>
 
-  <!-- HITO 9 -->
+  <!-- HITO 9: MONUMENTO -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.05%20(4).jpeg"
          alt="Monumento de la Plaza de La Paz">
@@ -420,7 +433,6 @@ footer {
   </p>
 </section>
 
-<!-- CONCLUSIÓN -->
 <section id="conclusion">
   <h2>Conclusión del recorrido</h2>
   <p>Escucha este mensaje para cerrar la experiencia Mujeres de Memoria.</p>
@@ -435,7 +447,6 @@ footer {
   </div>
 </section>
 
-<!-- RECOMENDACIONES -->
 <section id="visita">
   <h2>Recomendaciones para visitantes</h2>
 
@@ -474,11 +485,124 @@ const bloquesOriginales = Array.from(
   historias.querySelectorAll(":scope > .audio-relato")
 );
 
+/*
+  Cada índice corresponde a la tarjeta y al audio original:
+  0 Carmela
+  1 Rebeca
+  2 Marcela
+  3 Irene
+  4 Eloísa
+  5 Veteranos
+  6 Isidora
+  7 Paula
+  8 Monumento
+*/
+
+const indicaciones = [
+  {
+    titulo: "Indicaciones para llegar a Carmela Carvajal",
+    texto: "Te encuentras en la Av. Limay, caminar derecho y encontrarás la calle Alejandro del Río (entre pabellón 10 y 9), caminar hacia tu izquierda hasta llegar a la calle Baquedano, justo ahí te encontraras con una gran palmera y entrar a tu mano derecha, luego observar el tercer mausoleo, el que pertenece a la Familia Prat Echauren, la cual tiene una puerta de fierro forjado de color verde y su hermosa escalera de mármol."
+  },
+  {
+    titulo: "Indicaciones para llegar a Rebeca Matte",
+    texto: "Seguimos caminando por Baquedano y te encontrarás con el Monumento de la Batalla de Tacna, gira hacía tu mano derecha y estarás en la calle Valdiviezo, sigue hasta llegar a Primera de Tilo y de ahí a tu mano izquierda hasta calle Bello, gira a tu derecha y ahí en frente tuyo encontrarás el Mausoleo de Rebeca Matte es un hermoso lugar con dos bancas y una frondosa vegetación, abre la puerta pequeña de madera e ingresa y toma asiento."
+  },
+  {
+    titulo: "Indicaciones para llegar a Marcela Paz",
+    texto: "Devuelvete por calle Primera de Tilo y caminar por tu mano derecha de largo y justo en medio encontrarás una hermosa escultura de San José y el Niño la cual fue traída desde la fundición de Valdosne- Francia, sigue derecho y cruzaras un gran Mausoleo que es de Balmaceda y sigues caminando hasta llegar a calle Primera de Tilo con calle Romero, camina hacía tu izquierda hasta llegar a calle Baquedano y a tu derecha encontrarás el Mausoleo de la Familia José Antonio Montes (esposo de Marcela Paz) ahí se encuentra los restos de esta extraordinaria mujer."
+  },
+  {
+    titulo: "Indicaciones para llegar a Irene Morales",
+    texto: "Devolverse por calle Romero hacía tu mano derecha sigue hasta llegar a calle Domeyko y girar a tu mano izquierda hasta llegar a calle O'higgins y a tu derecha encontrarás el Mausoleo de la Sociedad Cuerpos de Veteranos del 79 ahí dentro esta los restos de una mujer que no se quedó llorando en casa, ella se vistió de hombre, tomó un fusil y marchó directamente al frente de batalla, una mujer de armas tomar, una cantinera de la Guerra del Pacífico cuya vida parece sacada de una película de acción de Hollywood, prepárate para conocer a la Sargento Segunda Irene Morales Infante, te aseguro que cuando sepas la sangrienta venganza que la motivó a ir a la guerra, no verás este cementerio con los mismos ojos."
+  },
+  {
+    titulo: "Indicaciones para llegar a Eloísa Díaz",
+    texto: "Devolverse por calle Domeyko, caminar derecho hasta la calle Cipreses gira a tu mano izquierda pasar la calle Hermanas y verás a tu mano derecha un gran Mausoleo de la Familia Terzago y al lado el de la Familia Soto Moris a la espalda se encuentra una sepultura pequeña de Eloísa Díaz, la mujer que vas a conocer ahora tuvo que meter sus manos directamente en la muerte para ganarse la vida."
+  },
+  {
+    titulo: "Indicaciones para llegar al Monumento de los Veteranos del 79",
+    texto: "Ahora volvemos a calle Cipreses a tu mano derecha caminar hasta llegar a Calle Dávila te encontrarás con el Monumento Pro Patria de ahí camina a la izquierda y llegarás a calle Calvario y a tu mano derecha avanza y verás el Monumento de los Veteranos del 79."
+  },
+  {
+    titulo: "Indicaciones para llegar a Isidora Zegers",
+    texto: "Dirigirse por calle Calvario y caminar derecho hasta llegar hasta el final calle Poniente Administración girar a tu mano izquierda y caminar hasta la calle San Juan, doblar a tu izquierda, caminar unos pasos encontrarás una sepultura de la Familia Coll Valbuena y detrás se encuentra la Sepultura de la Familia Alberto Zegers Fernadez y ahí descansan los restos de Isidora Zegers."
+  },
+  {
+    titulo: "Indicaciones para llegar a Paula Jaraquemada",
+    texto: "Regresar a calle Poniente Administración y caminar hacía tu mano izquierda pasar la entrada principal, seguir caminando ahora por la calle Oriente Administración y a tu izquierda hay un ingreso entre la sepultura de Phillips Peñaflel y Cereza Obrien ingresar derecho y a tu mano izquierda podrás observar un gran árbol de pino australiano y ahí enfrente está la Sepultura de la gran Paula Jaraquemada."
+  },
+  {
+    titulo: "Indicaciones para llegar al Monumento a las Víctimas del Incendio",
+    texto: "Ahora regresa a la calle Oriente Administración y camina a tu mano derecha hasta la entrada principal y debes salir del Cementerio y cruzar con mucho cuidado hacia la Plaza de La Paz, ahí se levanta el Monumento a las Víctimas del Incendio de la Iglesia de la Compañía de Jesús."
+  }
+];
+
+// Indicaciones específicas del recorrido desde Av. La Paz.
+// El orden es Paula, Isidora, Veteranos, Eloísa,
+// Irene, Marcela, Rebeca y Carmela.
+
+const indicacionesAvLaPaz = {
+  7: {
+    titulo: "Indicaciones para llegar a Paula Jaraquemada",
+    texto: "Cruza con mucho cuidado desde la Plaza de La Paz e ingresa por la entrada principal del Cementerio General. Apenas cruces los arcos, avanza por la calle Oriente Administración (hacia tu mano derecha); a pocos metros, verás a tu mano izquierda un ingreso entre las sepulturas de Phillips Peñafiel y Cereza Obrien. Entra derecho por ese pasillo y, a tu mano izquierda, observarás un gran árbol de pino australiano; justo enfrente está la sepultura de Paula Jaraquemada."
+  },
+
+  6: {
+    titulo: "Indicaciones para llegar a Isidora Zegers",
+    texto: "Sal del pasillo hacia calle Oriente Administración y camina hacia tu mano derecha pasando nuevamente por frente a la entrada principal. Continúa recto por lo que ahora es calle Poniente Administración hasta llegar a la calle San Juan. Dobla a tu mano derecha, camina unos pasos y encontrarás la sepultura de la Familia Coll Valbuena; justo detrás de ella se encuentra la sepultura de la Familia Alberto Zegers Fernández, donde descansan los restos de Isidora Zegers."
+  },
+
+  5: {
+    titulo: "Indicaciones para llegar al Monumento de los Veteranos del 79",
+    texto: "Salir de la calle San Juan doblando hacia tu mano derecha por la calle Poniente Administración. Camina hasta la intersección con calle Calvario y dobla hacia tu mano derecha. Avanza recto por calle Calvario y a tu mano derecha verás el imponente Monumento de los Veteranos del 79."
+  },
+
+  4: {
+    titulo: "Indicaciones para llegar a Eloísa Díaz",
+    texto: "Continúa avanzando por calle Calvario hasta llegar al Monumento Pro Patria, donde debes doblar hacia tu mano derecha por calle Dávila. Avanza hasta la calle Cipreses y gira a tu mano izquierda. Pasa la calle Hermanas y verás a tu mano izquierda el gran Mausoleo de la Familia Terzago y, justo al lado, el de la Familia Soto Moris; a la espalda de estos se encuentra la sepultura de Eloísa Díaz."
+  },
+
+  3: {
+    titulo: "Indicaciones para llegar a Irene Morales",
+    texto: "Sal hacia calle Cipreses y camina en dirección sur (hacia tu mano derecha al salir del patio) hasta llegar a calle Domeyko. Dobla a tu mano derecha por Domeyko y camina largo hasta llegar a calle O'Higgins, donde debes doblar a tu mano derecha; a tu mano izquierda encontrarás el imponente Mausoleo de la Sociedad Cuerpos de Veteranos del 79, y en su costado izquierdo descansan los restos de Irene Morales."
+  },
+
+  2: {
+    titulo: "Indicaciones para llegar a Marcela Paz",
+    texto: "Sal de calle O'Higgins doblando a tu mano izquierda por calle Domeyko. Camina hasta la intersección con calle Romero y gira a tu mano derecha. Avanza por calle Romero hasta cruzar calle Primera de Tilo y sigue derecho hasta llegar a calle Baquedano. Justo al llegar a Baquedano, a tu mano izquierda, encontrarás el Mausoleo de la Familia José Antonio Montes (esposo de Marcela Paz), donde descansan sus restos."
+  },
+
+  1: {
+    titulo: "Indicaciones para llegar a Rebeca Matte",
+    texto: "Desde el mausoleo en calle Baquedano, retrocede hacia calle Romero y dobla a tu mano derecha por calle Primera de Tilo. Camina largo pasando por el gran Mausoleo de Balmaceda y la escultura de San José y el Niño. Continúa por Primera de Tilo hasta llegar a calle Bello, donde debes doblar a tu mano izquierda. Ahí enfrente encontrarás el Mausoleo de Rebeca Matte con sus dos bancas y frondosa vegetación; abre la pequeña puerta de madera, ingresa y toma asiento."
+  },
+
+  0: {
+    titulo: "Indicaciones para llegar a Carmela Carvajal",
+    texto: "Sal del mausoleo hacia calle Bello y gira a tu mano derecha para volver a tomar calle Primera de Tilo. Avanza hasta llegar a calle Valdivieso, donde debes doblar a tu mano derecha hasta topar con el Monumento de la Batalla de Tacna en calle Baquedano. Dobla a tu mano izquierda por Baquedano y avanza hasta ver una gran palmera; entra por ese pasillo a tu mano izquierda y observa el tercer mausoleo, perteneciente a la Familia Prat Echaurren, con su puerta de fierro forjado verde y escalera de mármol."
+  }
+};
+
 let bloquesOrdenados = [];
 let audiosOrdenados = [];
 let direccionSeleccionada = null;
 let recorridoIniciado = false;
 let indiceHitoActual = -1;
+
+// Crear los espacios donde aparecerán las indicaciones
+const indicacionesOriginales = tarjetasOriginales.map((tarjeta, indice) => {
+  const elemento = document.createElement("div");
+  elemento.className = "indicaciones";
+  elemento.hidden = true;
+
+  const titulo = document.createElement("h4");
+  const texto = document.createElement("p");
+
+  elemento.appendChild(titulo);
+  elemento.appendChild(texto);
+
+  return elemento;
+});
 
 // Estado inicial
 historias.hidden = true;
@@ -489,6 +613,7 @@ bloquesOriginales.forEach((bloque) => {
   bloque.classList.add("bloqueado");
 
   const audio = bloque.querySelector(".audio-hito");
+
   if (audio) {
     audio.pause();
     audio.currentTime = 0;
@@ -496,12 +621,14 @@ bloquesOriginales.forEach((bloque) => {
   }
 });
 
-// ORDENAR LOS HITOS SEGÚN EL PUNTO DE PARTIDA
+// ORGANIZAR LOS HITOS SEGÚN EL PUNTO DE PARTIDA
 function organizarHitos(direccion) {
-  const indices = tarjetasOriginales.map((_, indice) => indice);
+  let indices;
 
-  if (direccion === "av-la-paz") {
-    indices.reverse();
+  if (direccion === "metro") {
+    indices = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+  } else {
+    indices = [7, 6, 5, 4, 3, 2, 1, 0];
   }
 
   const fragmento = document.createDocumentFragment();
@@ -509,18 +636,51 @@ function organizarHitos(direccion) {
   indices.forEach((indiceOriginal, posicion) => {
     const tarjeta = tarjetasOriginales[indiceOriginal];
     const bloqueAudio = bloquesOriginales[indiceOriginal];
+    const indicacion = indicacionesOriginales[indiceOriginal];
 
-    const titulo = tarjeta.querySelector("h3");
+    const tituloTarjeta = tarjeta.querySelector("h3");
 
-    if (!titulo.dataset.tituloOriginal) {
-      titulo.dataset.tituloOriginal =
-        titulo.textContent.replace(/^\d+\.\s*/, "");
+    if (!tituloTarjeta.dataset.tituloOriginal) {
+      tituloTarjeta.dataset.tituloOriginal =
+        tituloTarjeta.textContent.replace(/^\d+\.\s*/, "");
     }
 
-    titulo.textContent =
-      `${posicion + 1}. ${titulo.dataset.tituloOriginal}`;
+    tituloTarjeta.textContent =
+      `${posicion + 1}. ${tituloTarjeta.dataset.tituloOriginal}`;
+
+    let datosIndicacion;
+
+    if (direccion === "av-la-paz") {
+      datosIndicacion = indicacionesAvLaPaz[indiceOriginal];
+    } else {
+      datosIndicacion = indicaciones[indiceOriginal];
+    }
+
+    indicacion.querySelector("h4").textContent =
+      datosIndicacion.titulo;
+
+    indicacion.querySelector("p").textContent =
+      datosIndicacion.texto;
+
+    indicacion.hidden = true;
+
+    bloqueAudio.classList.add("bloqueado");
+
+    const estado = bloqueAudio.querySelector(".estado-audio");
+    const audio = bloqueAudio.querySelector(".audio-hito");
+
+    if (estado) {
+      estado.textContent = "🔒 Audio bloqueado";
+    }
+
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+      audio.controls = false;
+    }
 
     fragmento.appendChild(tarjeta);
+    fragmento.appendChild(indicacion);
     fragmento.appendChild(bloqueAudio);
   });
 
@@ -584,7 +744,7 @@ audioBienvenida.addEventListener("play", () => {
   recorridoIniciado = true;
 });
 
-// AL TERMINAR LA BIENVENIDA SE DESBLOQUEA EL PRIMER HITO
+// AL TERMINAR LA BIENVENIDA SE MUESTRAN LAS INDICACIONES DEL PRIMER HITO
 audioBienvenida.addEventListener("ended", () => {
   if (!direccionSeleccionada || bloquesOrdenados.length === 0) return;
 
@@ -596,16 +756,22 @@ audioBienvenida.addEventListener("ended", () => {
   desbloquearHito(0);
 });
 
-// DESBLOQUEAR UN HITO
+// DESBLOQUEAR LAS INDICACIONES Y EL AUDIO DE UN HITO
 function desbloquearHito(indice) {
   const bloque = bloquesOrdenados[indice];
 
   if (!bloque) return;
 
+  const audio = bloque.querySelector(".audio-hito");
+  const indicacion = bloque.previousElementSibling;
+
+  if (indicacion && indicacion.classList.contains("indicaciones")) {
+    indicacion.hidden = false;
+  }
+
   bloque.classList.remove("bloqueado");
 
   const estado = bloque.querySelector(".estado-audio");
-  const audio = bloque.querySelector(".audio-hito");
 
   if (estado) {
     estado.textContent = "🎧 Escucha la historia";
@@ -617,13 +783,15 @@ function desbloquearHito(indice) {
 
   indiceHitoActual = indice;
 
-  bloque.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
+  if (indicacion) {
+    indicacion.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
 }
 
-// CONTROL DE LOS NUEVE AUDIOS
+// CONTROL DE LOS AUDIOS Y DESBLOQUEO SECUENCIAL
 bloquesOriginales.forEach((bloque) => {
   const audio = bloque.querySelector(".audio-hito");
 
