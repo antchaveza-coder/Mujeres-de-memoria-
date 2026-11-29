@@ -233,7 +233,7 @@ footer {
 
     <audio id="audioBienvenida" controls preload="metadata">
       <source
-        src="https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Audio%202026-11-27%20at%2008.50.57.mp4"
+        src="https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Audio%202026-11-27%20at%2008.47.39.mp4"
         type="audio/mp4">
       Tu navegador no admite la reproducción de audio.
     </audio>
@@ -436,7 +436,7 @@ footer {
   <div class="bienvenida-audio">
     <audio controls preload="metadata">
       <source
-        src="https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Audio%202026-11-27%20at%2008.50.57%20%281%29.mp4"
+        src="https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Audio%202026-11-27%20at%2008.48.29.mp4"
         type="audio/mp4">
       Tu navegador no admite la reproducción de audio.
     </audio>
@@ -516,7 +516,6 @@ bienvenidaAudio.hidden = true;
 
 bloquesOriginales.forEach((bloque) => {
   bloque.classList.add("bloqueado");
-
   const audio = bloque.querySelector(".audio-hito");
 
   if (audio) {
@@ -530,9 +529,7 @@ bloquesOriginales.forEach((bloque) => {
 function organizarHitos(direccion) {
   const indices = tarjetasOriginales.map((_, indice) => indice);
 
-  if (direccion === "av-la-paz") {
-    indices.reverse();
-  }
+  if (direccion === "av-la-paz") indices.reverse();
 
   const fragmento = document.createDocumentFragment();
 
@@ -542,12 +539,10 @@ function organizarHitos(direccion) {
     const titulo = tarjeta.querySelector("h3");
 
     if (!titulo.dataset.tituloOriginal) {
-      titulo.dataset.tituloOriginal =
-        titulo.textContent.replace(/^\d+\.\s*/, "");
+      titulo.dataset.tituloOriginal = titulo.textContent.replace(/^\d+\.\s*/, "");
     }
 
-    titulo.textContent =
-      `${posicion + 1}. ${titulo.dataset.tituloOriginal}`;
+    titulo.textContent = `${posicion + 1}. ${titulo.dataset.tituloOriginal}`;
 
     fragmento.appendChild(tarjeta);
     fragmento.appendChild(bloqueAudio);
@@ -555,9 +550,7 @@ function organizarHitos(direccion) {
 
   historias.insertBefore(fragmento, mensajeFinal);
 
-  bloquesOrdenados = indices.map(
-    (indice) => bloquesOriginales[indice]
-  );
+  bloquesOrdenados = indices.map((indice) => bloquesOriginales[indice]);
 
   audiosOrdenados = bloquesOrdenados.map(
     (bloque) => bloque.querySelector(".audio-hito")
@@ -605,7 +598,6 @@ document.getElementById("menuAvLaPaz").addEventListener("click", () => {
 // DESBLOQUEA SOLO EL HITO QUE CORRESPONDE
 function desbloquearHito(indice) {
   const bloque = bloquesOrdenados[indice];
-
   if (!bloque) return;
 
   bloque.classList.remove("bloqueado");
@@ -613,20 +605,12 @@ function desbloquearHito(indice) {
   const estado = bloque.querySelector(".estado-audio");
   const audio = bloque.querySelector(".audio-hito");
 
-  if (estado) {
-    estado.textContent = "🎧 Escucha la historia";
-  }
-
-  if (audio) {
-    audio.controls = true;
-  }
+  if (estado) estado.textContent = "🎧 Escucha la historia";
+  if (audio) audio.controls = true;
 
   indiceHitoActual = indice;
 
-  bloque.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
+  bloque.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 // AL COMENZAR LA BIENVENIDA, EL PUNTO DE PARTIDA QUEDA FIJADO
@@ -658,7 +642,6 @@ audioBienvenida.addEventListener("ended", () => {
 // AL TERMINAR UN HITO, SE DESBLOQUEA EL SIGUIENTE
 bloquesOriginales.forEach((bloque) => {
   const audio = bloque.querySelector(".audio-hito");
-
   if (!audio) return;
 
   audio.addEventListener("play", () => {
