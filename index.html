@@ -3,9 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mujeres de Memoria</title>
+<title>Mujeres de Memoria | Voces del Cementerio General</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -17,67 +21,53 @@ header {
   background: #593d48;
   color: white;
   text-align: center;
-  padding: 40px 15px;
+  padding: 35px 15px 25px;
 }
 
-/* Barra superior discreta: solo muestra el botón de menú */
-.barra-menu {
-  height: 58px;
-  background: #f5f1ed;
+header h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+}
+
+header h2 {
+  color: white;
+  font-size: 19px;
+  font-weight: normal;
+  margin: 0;
+}
+
+/* OPCIONES DE INICIO */
+.opciones-recorrido {
+  background: #593d48;
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   align-items: center;
-  padding: 0 28px;
-  position: relative;
-  z-index: 100;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 0 15px 28px;
 }
 
-.boton-menu {
-  background: transparent;
-  border: 0;
-  color: #593d48;
-  font-size: 30px;
-  line-height: 1;
-  cursor: pointer;
-  padding: 7px 10px;
-}
-
-.menu-desplegable {
-  display: none;
-  position: absolute;
-  top: 50px;
-  right: 22px;
-  width: 245px;
+.opciones-recorrido button {
   background: #fff;
-  border: 1px solid #e2d7dc;
-  border-radius: 9px;
-  box-shadow: 0 8px 22px rgba(45, 25, 35, .16);
-  overflow: hidden;
-}
-
-.menu-desplegable.abierto {
-  display: block;
-}
-
-.menu-desplegable button {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 15px 18px;
-  border: 0;
-  border-bottom: 1px solid #eee7ea;
-  background: white;
   color: #593d48;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  padding: 13px 22px;
   font-size: 15px;
+  font-weight: bold;
   cursor: pointer;
+  transition: .2s;
 }
 
-.menu-desplegable button:last-child {
-  border-bottom: 0;
+.opciones-recorrido button:hover {
+  background: #eadde2;
+  transform: translateY(-2px);
 }
 
-.menu-desplegable button:hover {
-  background: #f5eef1;
+.opciones-recorrido button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
 }
 
 section {
@@ -177,6 +167,19 @@ footer {
 }
 
 @media (max-width: 600px) {
+  header h1 {
+    font-size: 27px;
+  }
+
+  .opciones-recorrido {
+    flex-direction: column;
+  }
+
+  .opciones-recorrido button {
+    width: 100%;
+    max-width: 300px;
+  }
+
   .card {
     flex-direction: column;
     align-items: flex-start;
@@ -194,25 +197,22 @@ footer {
 
 <body>
 
-<!-- MENÚ DESPLEGABLE -->
-<div class="barra-menu">
-  <button class="boton-menu" id="botonMenu" type="button"
-          aria-label="Abrir menú" aria-expanded="false"
-          aria-controls="menuDesplegable">☰</button>
-
-  <div class="menu-desplegable" id="menuDesplegable">
-    <button type="button" id="menuInicio">Inicio</button>
-    <button type="button" id="menuMetro">Desde Metro Cementerios</button>
-    <button type="button" id="menuAvLaPaz">Desde Av. La Paz</button>
-  </div>
-</div>
-
-<!-- TÍTULO PRINCIPAL -->
+<!-- TÍTULO -->
 <header>
   <h1>Mujeres de Memoria</h1>
-  <h2 style="color:white">Voces del Cementerio General</h2>
-  <p>Un recorrido autoguiado para conocer y recordar historias de mujeres.</p>
+  <h2>Voces del Cementerio General</h2>
 </header>
+
+<!-- BOTONES DE SELECCIÓN -->
+<div class="opciones-recorrido">
+  <button type="button" id="menuMetro">
+    Desde Metro Cementerios
+  </button>
+
+  <button type="button" id="menuAvLaPaz">
+    Desde Av. La Paz
+  </button>
+</div>
 
 <!-- BIENVENIDA -->
 <section id="inicio">
@@ -224,7 +224,7 @@ footer {
     de mujeres que forman parte de nuestra historia.
   </p>
 
-  <!-- AUDIO DE BIENVENIDA: SOLO ESTE AUDIO -->
+  <!-- ÚNICO AUDIO DE BIENVENIDA -->
   <div class="bienvenida-audio" id="bienvenidaAudio" hidden>
     <h3>🎧 Bienvenida y recomendaciones</h3>
 
@@ -240,12 +240,12 @@ footer {
     </audio>
 
     <p id="mensajeBienvenida">
-      Cuando termine este audio, se desbloqueará el primer hito.
+      Selecciona tu punto de partida para comenzar.
     </p>
   </div>
 </section>
 
-<!-- MAPA DEL RECORRIDO -->
+<!-- MAPA -->
 <section id="recorrido">
   <h2>Mapa del recorrido</h2>
   <p>Explora el mapa del Cementerio General.</p>
@@ -253,20 +253,19 @@ footer {
   <div class="mapa">
     <img
       src="https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/Mapa%20cementerio.png"
-      alt="Mapa original del recorrido Mujeres de Memoria">
+      alt="Mapa del recorrido Mujeres de Memoria">
   </div>
 </section>
 
-<!-- HISTORIAS -->
+<!-- HITOS -->
 <section id="historias" hidden>
   <h2>Historias del recorrido</h2>
   <p>Escucha cada historia para desbloquear el siguiente punto.</p>
 
-  <!-- 1. CARMELA CARVAJAL -->
+  <!-- HITO 1 -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.04.jpeg"
-         alt="Fotografía de Carmela Carvajal de Prat">
-
+         alt="Carmela Carvajal de Prat">
     <div class="card-info">
       <h3>1. Carmela Carvajal de Prat</h3>
       <p>Patio 60</p>
@@ -280,11 +279,10 @@ footer {
     </audio>
   </div>
 
-  <!-- 2. REBECA MATTE -->
+  <!-- HITO 2 -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.04%20(1).jpeg"
-         alt="Fotografía de Rebeca Matte">
-
+         alt="Rebeca Matte">
     <div class="card-info">
       <h3>2. Rebeca Matte</h3>
       <p>Patio 68</p>
@@ -298,11 +296,10 @@ footer {
     </audio>
   </div>
 
-  <!-- 3. MARCELA PAZ -->
+  <!-- HITO 3 -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.04%20(2).jpeg"
-         alt="Fotografía de Marcela Paz">
-
+         alt="Marcela Paz">
     <div class="card-info">
       <h3>3. Marcela Paz</h3>
       <p>Patio 56</p>
@@ -316,11 +313,10 @@ footer {
     </audio>
   </div>
 
-  <!-- 4. IRENE MORALES -->
+  <!-- HITO 4 -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.04%20(3).jpeg"
-         alt="Fotografía de Irene Morales">
-
+         alt="Irene Morales">
     <div class="card-info">
       <h3>4. Irene Morales</h3>
       <p>Patio 27</p>
@@ -334,11 +330,10 @@ footer {
     </audio>
   </div>
 
-  <!-- 5. ELOÍSA DÍAZ -->
+  <!-- HITO 5 -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.05.jpeg"
-         alt="Fotografía de Eloísa Díaz">
-
+         alt="Eloísa Díaz">
     <div class="card-info">
       <h3>5. Eloísa Díaz</h3>
       <p>Patio 12</p>
@@ -352,11 +347,10 @@ footer {
     </audio>
   </div>
 
-  <!-- 6. VETERANOS DE LA GUERRA DEL 79 -->
+  <!-- HITO 6 -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.05%20(1).jpeg"
          alt="Veteranos de la Guerra del 79">
-
     <div class="card-info">
       <h3>6. Veteranos de la Guerra del 79</h3>
       <p>Patio 9</p>
@@ -370,11 +364,10 @@ footer {
     </audio>
   </div>
 
-  <!-- 7. ISIDORA ZEGERS -->
+  <!-- HITO 7 -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.05%20(2).jpeg"
-         alt="Fotografía de Isidora Zegers">
-
+         alt="Isidora Zegers">
     <div class="card-info">
       <h3>7. Isidora Zegers</h3>
       <p>Patio 3</p>
@@ -388,11 +381,10 @@ footer {
     </audio>
   </div>
 
-  <!-- 8. PAULA JARAQUEMADA -->
+  <!-- HITO 8 -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.05%20(3).jpeg"
-         alt="Fotografía de Paula Jaraquemada">
-
+         alt="Paula Jaraquemada">
     <div class="card-info">
       <h3>8. Paula Jaraquemada</h3>
       <p>Patio 7</p>
@@ -406,11 +398,10 @@ footer {
     </audio>
   </div>
 
-  <!-- 9. MONUMENTO PLAZA DE LA PAZ -->
+  <!-- HITO 9 -->
   <div class="card">
     <img src="./WhatsApp%20Image%202026-11-23%20at%2011.37.05%20(4).jpeg"
          alt="Monumento de la Plaza de La Paz">
-
     <div class="card-info">
       <h3>9. Monumento de la Plaza de La Paz</h3>
       <p>Plaza de La Paz</p>
@@ -429,7 +420,7 @@ footer {
   </p>
 </section>
 
-<!-- CONCLUSIÓN DEL RECORRIDO: SOLO ESTE AUDIO -->
+<!-- CONCLUSIÓN -->
 <section id="conclusion">
   <h2>Conclusión del recorrido</h2>
   <p>Escucha este mensaje para cerrar la experiencia Mujeres de Memoria.</p>
@@ -459,48 +450,26 @@ footer {
   </div>
 </section>
 
-<!-- PIE DE PÁGINA -->
 <footer>
   <p>Mujeres de Memoria | Cementerio General de Santiago</p>
   <p>Un recorrido por la historia y la memoria.</p>
 </footer>
 
 <script>
-// ELEMENTOS PRINCIPALES
-const botonMenu = document.getElementById("botonMenu");
-const menuDesplegable = document.getElementById("menuDesplegable");
+const botonMetro = document.getElementById("menuMetro");
+const botonAvLaPaz = document.getElementById("menuAvLaPaz");
+
 const bienvenidaAudio = document.getElementById("bienvenidaAudio");
 const audioBienvenida = document.getElementById("audioBienvenida");
 const mensajeBienvenida = document.getElementById("mensajeBienvenida");
+
 const historias = document.getElementById("historias");
 const mensajeFinal = document.getElementById("mensajeFinal");
 
-// MENÚ DESPLEGABLE
-function cerrarMenu() {
-  menuDesplegable.classList.remove("abierto");
-  botonMenu.setAttribute("aria-expanded", "false");
-}
-
-botonMenu.addEventListener("click", (evento) => {
-  evento.stopPropagation();
-  const abierto = menuDesplegable.classList.toggle("abierto");
-  botonMenu.setAttribute("aria-expanded", String(abierto));
-});
-
-document.addEventListener("click", (evento) => {
-  if (!menuDesplegable.contains(evento.target) && evento.target !== botonMenu) {
-    cerrarMenu();
-  }
-});
-
-document.addEventListener("keydown", (evento) => {
-  if (evento.key === "Escape") cerrarMenu();
-});
-
-// CADA TARJETA SE MANTIENE UNIDA A SU PROPIO AUDIO
 const tarjetasOriginales = Array.from(
   historias.querySelectorAll(":scope > .card")
 );
+
 const bloquesOriginales = Array.from(
   historias.querySelectorAll(":scope > .audio-relato")
 );
@@ -511,11 +480,14 @@ let direccionSeleccionada = null;
 let recorridoIniciado = false;
 let indiceHitoActual = -1;
 
-// Estado inicial: historias ocultas y todos los audios bloqueados.
+// Estado inicial
 historias.hidden = true;
 bienvenidaAudio.hidden = true;
+mensajeFinal.hidden = true;
+
 bloquesOriginales.forEach((bloque) => {
   bloque.classList.add("bloqueado");
+
   const audio = bloque.querySelector(".audio-hito");
   if (audio) {
     audio.pause();
@@ -524,138 +496,169 @@ bloquesOriginales.forEach((bloque) => {
   }
 });
 
-// ORDENA LOS HITOS SIN SEPARAR LA FOTOGRAFÍA DE SU AUDIO.
+// ORDENAR LOS HITOS SEGÚN EL PUNTO DE PARTIDA
 function organizarHitos(direccion) {
   const indices = tarjetasOriginales.map((_, indice) => indice);
-  if (direccion === "av-la-paz") indices.reverse();
+
+  if (direccion === "av-la-paz") {
+    indices.reverse();
+  }
 
   const fragmento = document.createDocumentFragment();
 
   indices.forEach((indiceOriginal, posicion) => {
     const tarjeta = tarjetasOriginales[indiceOriginal];
     const bloqueAudio = bloquesOriginales[indiceOriginal];
+
     const titulo = tarjeta.querySelector("h3");
 
     if (!titulo.dataset.tituloOriginal) {
-      titulo.dataset.tituloOriginal = titulo.textContent.replace(/^\d+\.\s*/, "");
+      titulo.dataset.tituloOriginal =
+        titulo.textContent.replace(/^\d+\.\s*/, "");
     }
-    titulo.textContent = `${posicion + 1}. ${titulo.dataset.tituloOriginal}`;
 
-    // La tarjeta y su audio se trasladan juntos.
+    titulo.textContent =
+      `${posicion + 1}. ${titulo.dataset.tituloOriginal}`;
+
     fragmento.appendChild(tarjeta);
     fragmento.appendChild(bloqueAudio);
   });
 
   historias.insertBefore(fragmento, mensajeFinal);
-  bloquesOrdenados = indices.map((indice) => bloquesOriginales[indice]);
-  audiosOrdenados = bloquesOrdenados.map((bloque) => bloque.querySelector(".audio-hito"));
+
+  bloquesOrdenados = indices.map(
+    (indice) => bloquesOriginales[indice]
+  );
+
+  audiosOrdenados = bloquesOrdenados.map(
+    (bloque) => bloque.querySelector(".audio-hito")
+  );
+
   indiceHitoActual = -1;
 }
 
-// SELECCIÓN DESDE EL MENÚ
+// SELECCIONAR PUNTO DE PARTIDA
 function seleccionarOrigen(direccion) {
-  // Se puede cambiar el punto de partida hasta que comience a sonar la bienvenida.
   if (recorridoIniciado) return;
 
   direccionSeleccionada = direccion;
+
   organizarHitos(direccion);
+
   historias.hidden = true;
   mensajeFinal.hidden = true;
   bienvenidaAudio.hidden = false;
 
-  // Reinicia la bienvenida si el usuario cambia de punto de partida.
   audioBienvenida.pause();
   audioBienvenida.currentTime = 0;
 
-  mensajeBienvenida.textContent = direccion === "metro"
-    ? "Punto de partida seleccionado: Metro Cementerios. Reproduce este audio para comenzar."
-    : "Punto de partida seleccionado: Av. La Paz. Reproduce este audio para comenzar.";
+  mensajeBienvenida.textContent =
+    direccion === "metro"
+      ? "Punto de partida seleccionado: Metro Cementerios. Reproduce este audio para comenzar."
+      : "Punto de partida seleccionado: Av. La Paz. Reproduce este audio para comenzar.";
+
+  botonMetro.disabled = true;
+  botonAvLaPaz.disabled = true;
+
+  bienvenidaAudio.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }
 
-document.getElementById("menuInicio").addEventListener("click", () => {
-  cerrarMenu();
-  document.getElementById("inicio").scrollIntoView({ behavior: "smooth" });
-});
-
-document.getElementById("menuMetro").addEventListener("click", () => {
+botonMetro.addEventListener("click", () => {
   seleccionarOrigen("metro");
-  cerrarMenu();
-  document.getElementById("inicio").scrollIntoView({ behavior: "smooth" });
 });
 
-document.getElementById("menuAvLaPaz").addEventListener("click", () => {
+botonAvLaPaz.addEventListener("click", () => {
   seleccionarOrigen("av-la-paz");
-  cerrarMenu();
-  document.getElementById("inicio").scrollIntoView({ behavior: "smooth" });
 });
 
-// DESBLOQUEA SOLO EL HITO QUE CORRESPONDE.
-function desbloquearHito(indice) {
-  const bloque = bloquesOrdenados[indice];
-  if (!bloque) return;
-
-  bloque.classList.remove("bloqueado");
-  const estado = bloque.querySelector(".estado-audio");
-  const audio = bloque.querySelector(".audio-hito");
-
-  if (estado) estado.textContent = "🎧 Escucha la historia";
-  if (audio) audio.controls = true;
-
-  indiceHitoActual = indice;
-  bloque.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-// AL COMENZAR LA BIENVENIDA, EL PUNTO DE PARTIDA QUEDA FIJADO.
+// FIJAR EL PUNTO DE PARTIDA CUANDO COMIENZA LA BIENVENIDA
 audioBienvenida.addEventListener("play", () => {
   if (!direccionSeleccionada) {
     audioBienvenida.pause();
-    mensajeBienvenida.textContent = "Primero selecciona Desde Metro Cementerios o Desde Av. La Paz en el menú ☰.";
     return;
   }
+
   recorridoIniciado = true;
 });
 
-// AL TERMINAR LA BIENVENIDA, APARECEN LAS HISTORIAS Y SE ABRE EL PRIMER AUDIO.
+// AL TERMINAR LA BIENVENIDA SE DESBLOQUEA EL PRIMER HITO
 audioBienvenida.addEventListener("ended", () => {
   if (!direccionSeleccionada || bloquesOrdenados.length === 0) return;
+
   historias.hidden = false;
-  mensajeBienvenida.textContent = "¡Bienvenida escuchada! Ya puedes comenzar el recorrido.";
+
+  mensajeBienvenida.textContent =
+    "¡Bienvenida escuchada! Ya puedes comenzar el recorrido.";
+
   desbloquearHito(0);
 });
 
-// AL TERMINAR UN HITO, SE DESBLOQUEA EL SIGUIENTE EN EL ORDEN ELEGIDO.
-audiosOrdenados = [];
+// DESBLOQUEAR UN HITO
+function desbloquearHito(indice) {
+  const bloque = bloquesOrdenados[indice];
+
+  if (!bloque) return;
+
+  bloque.classList.remove("bloqueado");
+
+  const estado = bloque.querySelector(".estado-audio");
+  const audio = bloque.querySelector(".audio-hito");
+
+  if (estado) {
+    estado.textContent = "🎧 Escucha la historia";
+  }
+
+  if (audio) {
+    audio.controls = true;
+  }
+
+  indiceHitoActual = indice;
+
+  bloque.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+// CONTROL DE LOS NUEVE AUDIOS
 bloquesOriginales.forEach((bloque) => {
   const audio = bloque.querySelector(".audio-hito");
+
   if (!audio) return;
 
   audio.addEventListener("play", () => {
     const indice = audiosOrdenados.indexOf(audio);
-    // Evita reproducir audios que todavía no están desbloqueados.
-    if (indice === -1 || indice > indiceHitoActual) audio.pause();
+
+    if (indice === -1 || indice > indiceHitoActual) {
+      audio.pause();
+    }
   });
 
   audio.addEventListener("ended", () => {
     const indice = audiosOrdenados.indexOf(audio);
+
     if (indice === -1 || indice !== indiceHitoActual) return;
 
     const siguiente = indice + 1;
+
     if (siguiente < audiosOrdenados.length) {
       desbloquearHito(siguiente);
     } else {
       mensajeFinal.hidden = false;
-      mensajeFinal.textContent = "❤️ ¡Felicitaciones! Has completado el recorrido Mujeres de Memoria.";
-      mensajeFinal.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      mensajeFinal.textContent =
+        "❤️ ¡Felicitaciones! Has completado el recorrido Mujeres de Memoria.";
+
+      mensajeFinal.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
     }
   });
 });
-
-// Actualiza la lista de reproducción cuando se elige una dirección.
-const organizarHitosOriginal = organizarHitos;
-organizarHitos = function(direccion) {
-  organizarHitosOriginal(direccion);
-  audiosOrdenados = bloquesOrdenados.map((bloque) => bloque.querySelector(".audio-hito"));
-};
 </script>
 
 </body>
