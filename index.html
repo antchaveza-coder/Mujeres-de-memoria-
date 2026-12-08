@@ -427,7 +427,7 @@ footer {
   <p>Escucha este mensaje para cerrar la experiencia Mujeres de Memoria.</p>
 
   <div class="bienvenida-audio">
-    <audio controls preload="metadata">
+    <audio id="audioDespedida" controls preload="metadata">
       <source
         src="https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Audio%202026-11-27%20at%2008.48.29.mp4"
         type="audio/mp4">
@@ -462,13 +462,16 @@ const botonAvLaPaz = document.getElementById("menuAvLaPaz");
 const bienvenidaAudio = document.getElementById("bienvenidaAudio");
 const audioBienvenida = document.getElementById("audioBienvenida");
 const mensajeBienvenida = document.getElementById("mensajeBienvenida");
+const audioDespedida = document.getElementById("audioDespedida");
+const fuenteDespedida = audioDespedida.querySelector("source");
+const fuenteDespedidaOriginal = fuenteDespedida.getAttribute("src");
 
 const seccionMapa = document.getElementById("recorrido");
 const tituloMapa = document.getElementById("tituloMapa");
 const descripcionMapa = document.getElementById("descripcionMapa");
 const imagenMapa = document.getElementById("imagenMapa");
 
-// MAPAS: UNO PARA CADA PUNTO DE PARTIDA
+// MAPAS NUEVOS: UNO PARA CADA PUNTO DE PARTIDA
 const mapasRecorrido = {
   metro: {
     titulo: "Mapa del recorrido desde Metro Cementerios",
@@ -496,7 +499,8 @@ const bloquesOriginales = Array.from(
   historias.querySelectorAll(":scope > .audio-relato")
 );
 
-// GUARDAR LAS FUENTES ORIGINALES
+// Guardar las fuentes originales para mantenerlas en el recorrido
+// que comienza desde Av. La Paz.
 const fuenteBienvenidaOriginal =
   audioBienvenida.querySelector("source").getAttribute("src");
 
@@ -504,7 +508,8 @@ const fuentesHitosOriginales = bloquesOriginales.map((bloque) =>
   bloque.querySelector(".audio-hito source").getAttribute("src")
 );
 
-// AUDIOS EXCLUSIVOS DE METRO CEMENTERIOS
+// Audios nuevos que se utilizarán SOLAMENTE desde Metro Cementerios.
+// Los archivos deben estar subidos a la carpeta principal del repositorio.
 const audiosMetro = {
   bienvenida: "https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Video%202026-12-08%20at%2012.08.23.mp4",
   hitos: {
@@ -513,29 +518,36 @@ const audiosMetro = {
   }
 };
 
-// AUDIOS EXCLUSIVOS DE AV. LA PAZ
-// Índice 8: Plaza de La Paz.
-// Índice 7: Paula Jaraquemada.
+// Audios nuevos exclusivos del recorrido desde Av. La Paz.
+// Índice 8: Monumento / Plaza de La Paz. Índice 7: Paula Jaraquemada.
 const audiosAvLaPaz = {
   bienvenida: "https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Video%202026-12-08%20at%2013.30.34.mp4",
   hitos: {
     8: "https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Video%202026-12-08%20at%2013.37.07.mp4",
-    7: "https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Video%202026-12-08%20at%2013.37.19.mp4"
-  }
+    7: "https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Video%202026-12-08%20at%2013.37.19.mp4",
+    6: "https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Audio%202026-12-08%20at%2014.30.43.mp4",
+    5: "https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Audio%202026-12-08%20at%2014.31.00.mp4"
+  },
+  despedida: "https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Audio%202026-12-08%20at%2014.30.26.mp4"
 };
 
-// CAMBIAR SOLAMENTE LOS AUDIOS CORRESPONDIENTES
-// A CADA PUNTO DE PARTIDA.
+// Cambiar solamente los audios indicados para cada punto de partida.
+// Todos los demás hitos conservan sus archivos originales.
 function configurarAudiosPorOrigen(direccion) {
   const fuenteBienvenida = audioBienvenida.querySelector("source");
 
   if (direccion === "metro") {
     fuenteBienvenida.src = audiosMetro.bienvenida;
+    fuenteDespedida.src = fuenteDespedidaOriginal;
   } else {
     fuenteBienvenida.src = audiosAvLaPaz.bienvenida;
+    fuenteDespedida.src = audiosAvLaPaz.despedida;
   }
 
   audioBienvenida.load();
+  audioDespedida.pause();
+  audioDespedida.currentTime = 0;
+  audioDespedida.load();
 
   bloquesOriginales.forEach((bloque, indice) => {
     const audio = bloque.querySelector(".audio-hito");
@@ -548,26 +560,22 @@ function configurarAudiosPorOrigen(direccion) {
       nuevaFuente = audiosAvLaPaz.hitos[indice] || null;
     }
 
-    // Si no hay un audio nuevo para ese hito,
-    // se conserva el audio original.
     fuente.src = nuevaFuente || fuentesHitosOriginales[indice];
-
     audio.load();
   });
 }
 
 /*
-ÍNDICES DE LOS HITOS:
-
-0 Carmela Carvajal
-1 Rebeca Matte
-2 Marcela Paz
-3 Irene Morales
-4 Eloísa Díaz
-5 Veteranos de la Guerra del 79
-6 Isidora Zegers
-7 Paula Jaraquemada
-8 Monumento / Plaza de La Paz
+  Cada índice corresponde a la tarjeta y al audio original:
+  0 Carmela
+  1 Rebeca
+  2 Marcela
+  3 Irene
+  4 Eloísa
+  5 Veteranos
+  6 Isidora
+  7 Paula
+  8 Monumento
 */
 
 const indicaciones = [
@@ -610,7 +618,7 @@ const indicaciones = [
 ];
 
 // INDICACIONES ESPECÍFICAS DESDE AV. LA PAZ
-// ORDEN: Plaza de La Paz, Paula, Isidora, Veteranos,
+// Orden: Plaza de La Paz, Paula, Isidora, Veteranos,
 // Eloísa, Irene, Marcela, Rebeca y Carmela.
 
 const indicacionesAvLaPaz = {
@@ -667,7 +675,7 @@ let recorridoIniciado = false;
 let indiceHitoActual = -1;
 
 // CREAR ESPACIOS PARA LAS INDICACIONES
-const indicacionesOriginales = tarjetasOriginales.map(() => {
+const indicacionesOriginales = tarjetasOriginales.map((tarjeta, indice) => {
   const elemento = document.createElement("div");
   elemento.className = "indicaciones";
   elemento.hidden = true;
@@ -781,12 +789,12 @@ function seleccionarOrigen(direccion) {
 
   direccionSeleccionada = direccion;
 
-  // APLICAR LOS AUDIOS SEGÚN EL BOTÓN SELECCIONADO
+  // Aplicar los audios correspondientes al punto de partida elegido.
   configurarAudiosPorOrigen(direccion);
 
   organizarHitos(direccion);
 
-  // MOSTRAR EL MAPA CORRESPONDIENTE
+  // MOSTRAR EL MAPA SEGÚN EL BOTÓN SELECCIONADO
   const mapaSeleccionado = mapasRecorrido[direccion];
 
   tituloMapa.textContent = mapaSeleccionado.titulo;
@@ -835,7 +843,7 @@ audioBienvenida.addEventListener("play", () => {
   recorridoIniciado = true;
 });
 
-// AL TERMINAR LA BIENVENIDA SE DESBLOQUEA EL PRIMER HITO
+// AL TERMINAR LA BIENVENIDA SE MUESTRAN LAS INDICACIONES
 audioBienvenida.addEventListener("ended", () => {
   if (!direccionSeleccionada || bloquesOrdenados.length === 0) return;
 
