@@ -496,6 +496,51 @@ const bloquesOriginales = Array.from(
   historias.querySelectorAll(":scope > .audio-relato")
 );
 
+// Guardar las fuentes originales para mantenerlas en el recorrido
+// que comienza desde Av. La Paz.
+const fuenteBienvenidaOriginal =
+  audioBienvenida.querySelector("source").getAttribute("src");
+
+const fuentesHitosOriginales = bloquesOriginales.map((bloque) =>
+  bloque.querySelector(".audio-hito source").getAttribute("src")
+);
+
+// Audios nuevos que se utilizarán SOLAMENTE desde Metro Cementerios.
+// Los archivos deben estar subidos a la carpeta principal del repositorio.
+const audiosMetro = {
+  bienvenida: "https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Video%202026-12-08%20at%2012.08.23.mp4",
+  hitos: {
+    0: "https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Video%202026-12-08%20at%2012.08.39.mp4",
+    1: "https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Video%202026-12-08%20at%2012.09.01.mp4"
+  }
+};
+
+// Cambiar únicamente bienvenida, Carmela y Rebeca según el origen.
+// Los demás audios conservan sus archivos actuales.
+function configurarAudiosPorOrigen(direccion) {
+  const fuenteBienvenida = audioBienvenida.querySelector("source");
+
+  if (direccion === "metro") {
+    fuenteBienvenida.src = audiosMetro.bienvenida;
+  } else {
+    fuenteBienvenida.src = fuenteBienvenidaOriginal;
+  }
+  audioBienvenida.load();
+
+  bloquesOriginales.forEach((bloque, indice) => {
+    const audio = bloque.querySelector(".audio-hito");
+    const fuente = audio.querySelector("source");
+
+    if (direccion === "metro" && audiosMetro.hitos[indice]) {
+      fuente.src = audiosMetro.hitos[indice];
+    } else {
+      fuente.src = fuentesHitosOriginales[indice];
+    }
+
+    audio.load();
+  });
+}
+
 /*
   Cada índice corresponde a la tarjeta y al audio original:
   0 Carmela
@@ -714,6 +759,9 @@ function seleccionarOrigen(direccion) {
   if (recorridoIniciado) return;
 
   direccionSeleccionada = direccion;
+
+  // Aplicar los audios correspondientes al punto de partida elegido.
+  configurarAudiosPorOrigen(direccion);
 
   organizarHitos(direccion);
 
