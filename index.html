@@ -468,7 +468,7 @@ const tituloMapa = document.getElementById("tituloMapa");
 const descripcionMapa = document.getElementById("descripcionMapa");
 const imagenMapa = document.getElementById("imagenMapa");
 
-// MAPAS NUEVOS: UNO PARA CADA PUNTO DE PARTIDA
+// MAPAS: UNO PARA CADA PUNTO DE PARTIDA
 const mapasRecorrido = {
   metro: {
     titulo: "Mapa del recorrido desde Metro Cementerios",
@@ -496,8 +496,7 @@ const bloquesOriginales = Array.from(
   historias.querySelectorAll(":scope > .audio-relato")
 );
 
-// Guardar las fuentes originales para mantenerlas en el recorrido
-// que comienza desde Av. La Paz.
+// GUARDAR LAS FUENTES ORIGINALES
 const fuenteBienvenidaOriginal =
   audioBienvenida.querySelector("source").getAttribute("src");
 
@@ -505,8 +504,7 @@ const fuentesHitosOriginales = bloquesOriginales.map((bloque) =>
   bloque.querySelector(".audio-hito source").getAttribute("src")
 );
 
-// Audios nuevos que se utilizarán SOLAMENTE desde Metro Cementerios.
-// Los archivos deben estar subidos a la carpeta principal del repositorio.
+// AUDIOS EXCLUSIVOS DE METRO CEMENTERIOS
 const audiosMetro = {
   bienvenida: "https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Video%202026-12-08%20at%2012.08.23.mp4",
   hitos: {
@@ -515,43 +513,61 @@ const audiosMetro = {
   }
 };
 
-// Cambiar únicamente bienvenida, Carmela y Rebeca según el origen.
-// Los demás audios conservan sus archivos actuales.
+// AUDIOS EXCLUSIVOS DE AV. LA PAZ
+// Índice 8: Plaza de La Paz.
+// Índice 7: Paula Jaraquemada.
+const audiosAvLaPaz = {
+  bienvenida: "https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Video%202026-12-08%20at%2013.30.34.mp4",
+  hitos: {
+    8: "https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Video%202026-12-08%20at%2013.37.07.mp4",
+    7: "https://raw.githubusercontent.com/antchaveza-coder/Mujeres-de-memoria-/main/WhatsApp%20Video%202026-12-08%20at%2013.37.19.mp4"
+  }
+};
+
+// CAMBIAR SOLAMENTE LOS AUDIOS CORRESPONDIENTES
+// A CADA PUNTO DE PARTIDA.
 function configurarAudiosPorOrigen(direccion) {
   const fuenteBienvenida = audioBienvenida.querySelector("source");
 
   if (direccion === "metro") {
     fuenteBienvenida.src = audiosMetro.bienvenida;
   } else {
-    fuenteBienvenida.src = fuenteBienvenidaOriginal;
+    fuenteBienvenida.src = audiosAvLaPaz.bienvenida;
   }
+
   audioBienvenida.load();
 
   bloquesOriginales.forEach((bloque, indice) => {
     const audio = bloque.querySelector(".audio-hito");
     const fuente = audio.querySelector("source");
+    let nuevaFuente = null;
 
-    if (direccion === "metro" && audiosMetro.hitos[indice]) {
-      fuente.src = audiosMetro.hitos[indice];
+    if (direccion === "metro") {
+      nuevaFuente = audiosMetro.hitos[indice] || null;
     } else {
-      fuente.src = fuentesHitosOriginales[indice];
+      nuevaFuente = audiosAvLaPaz.hitos[indice] || null;
     }
+
+    // Si no hay un audio nuevo para ese hito,
+    // se conserva el audio original.
+    fuente.src = nuevaFuente || fuentesHitosOriginales[indice];
 
     audio.load();
   });
 }
 
 /*
-  Cada índice corresponde a la tarjeta y al audio original:
-  0 Carmela
-  1 Rebeca
-  2 Marcela
-  3 Irene
-  4 Eloísa
-  5 Veteranos
-  6 Isidora
-  7 Paula
-  8 Monumento
+ÍNDICES DE LOS HITOS:
+
+0 Carmela Carvajal
+1 Rebeca Matte
+2 Marcela Paz
+3 Irene Morales
+4 Eloísa Díaz
+5 Veteranos de la Guerra del 79
+6 Isidora Zegers
+7 Paula Jaraquemada
+8 Monumento / Plaza de La Paz
 */
 
 const indicaciones = [
@@ -594,10 +610,15 @@ const indicaciones = [
 ];
 
 // INDICACIONES ESPECÍFICAS DESDE AV. LA PAZ
-// Orden: Paula, Isidora, Veteranos, Eloísa,
-// Irene, Marcela, Rebeca y Carmela.
+// ORDEN: Plaza de La Paz, Paula, Isidora, Veteranos,
+// Eloísa, Irene, Marcela, Rebeca y Carmela.
 
 const indicacionesAvLaPaz = {
+  8: {
+    titulo: "Punto de partida: Plaza de La Paz",
+    texto: "Te encuentras en la Plaza de La Paz, frente al acceso principal del Cementerio General. Desde aquí comienza este recorrido. Escucha la historia de este lugar y luego continúa hacia el interior del cementerio para llegar al primer hito: Paula Jaraquemada."
+  },
+
   7: {
     titulo: "Indicaciones para llegar a Paula Jaraquemada",
     texto: "Cruza con mucho cuidado desde la Plaza de La Paz e ingresa por la entrada principal del Cementerio General. Apenas cruces los arcos, avanza por la calle Oriente Administración (hacia tu mano derecha); a pocos metros, verás a tu mano izquierda un ingreso entre las sepulturas de Phillips Peñafiel y Cereza Obrien. Entra derecho por ese pasillo y, a tu mano izquierda, observarás un gran árbol de pino australiano; justo enfrente está la sepultura de Paula Jaraquemada."
@@ -646,7 +667,7 @@ let recorridoIniciado = false;
 let indiceHitoActual = -1;
 
 // CREAR ESPACIOS PARA LAS INDICACIONES
-const indicacionesOriginales = tarjetasOriginales.map((tarjeta, indice) => {
+const indicacionesOriginales = tarjetasOriginales.map(() => {
   const elemento = document.createElement("div");
   elemento.className = "indicaciones";
   elemento.hidden = true;
@@ -685,7 +706,7 @@ function organizarHitos(direccion) {
   if (direccion === "metro") {
     indices = [0, 1, 2, 3, 4, 5, 6, 7, 8];
   } else {
-    indices = [7, 6, 5, 4, 3, 2, 1, 0];
+    indices = [8, 7, 6, 5, 4, 3, 2, 1, 0];
   }
 
   const fragmento = document.createDocumentFragment();
@@ -760,12 +781,12 @@ function seleccionarOrigen(direccion) {
 
   direccionSeleccionada = direccion;
 
-  // Aplicar los audios correspondientes al punto de partida elegido.
+  // APLICAR LOS AUDIOS SEGÚN EL BOTÓN SELECCIONADO
   configurarAudiosPorOrigen(direccion);
 
   organizarHitos(direccion);
 
-  // MOSTRAR EL MAPA SEGÚN EL BOTÓN SELECCIONADO
+  // MOSTRAR EL MAPA CORRESPONDIENTE
   const mapaSeleccionado = mapasRecorrido[direccion];
 
   tituloMapa.textContent = mapaSeleccionado.titulo;
@@ -814,7 +835,7 @@ audioBienvenida.addEventListener("play", () => {
   recorridoIniciado = true;
 });
 
-// AL TERMINAR LA BIENVENIDA SE MUESTRAN LAS INDICACIONES
+// AL TERMINAR LA BIENVENIDA SE DESBLOQUEA EL PRIMER HITO
 audioBienvenida.addEventListener("ended", () => {
   if (!direccionSeleccionada || bloquesOrdenados.length === 0) return;
 
